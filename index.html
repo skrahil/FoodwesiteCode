@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spice Route | Authentic Indian Kitchen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1a14;--paper:#fbfaf6;--plum:#7a1f4b;--marigold:#f2a900;--leaf:#1f5b3f;--line:#e4ddd0;
+--display:"Yatra One",Georgia,serif;--body:"Mukta",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.6 var(--body);color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;background:var(--plum);color:#fff}
+header.top b{font:24px var(--display)}
+header.top a{margin-left:22px;text-decoration:none}
+.hero{background:var(--leaf);color:#fff;padding:9vh 6vw;display:grid;gap:32px;grid-template-columns:1.2fr 1fr;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,84px)}
+.hero p{max-width:46ch;font-size:20px}
+.btn{display:inline-block;background:var(--marigold);color:var(--ink);padding:12px 26px;border:0;border-radius:4px;font:600 18px var(--body);text-decoration:none;cursor:pointer}
+.thali{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px;justify-self:center}
+.thali span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:15px var(--display);text-align:center;color:var(--ink)}
+section{padding:8vh 6vw}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tabs button{padding:8px 18px;border:2px solid var(--plum);background:none;color:var(--plum);border-radius:30px;font:600 16px var(--body);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--plum);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 40px}
+.dish{border-bottom:1px solid var(--line);padding-bottom:14px}
+.dish .row{display:flex;justify-content:space-between;gap:12px}
+.dish h3{font-size:22px}
+.dish p{margin:4px 0 0;font-size:16px;opacity:.85}
+.dot{display:inline-block;width:12px;height:12px;border:2px solid;margin-right:8px}
+.veg{color:var(--leaf)}.nonveg{color:#b3261e}
+.reserve{background:var(--plum);color:#fff}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:24px;max-width:900px}
+label{display:grid;gap:4px;font-size:16px}
+input{padding:10px;border:0;border-radius:4px;font:18px var(--body)}
+#msg{margin-top:16px;font-weight:600}
+footer{padding:28px 6vw;font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><b>Spice Route</b><nav><a href="#menu">Menu</a><a href="#reserve">Reserve</a></nav></header>
+
+<div class="hero">
+  <div>
+    <h1>Slow-cooked, stone-ground, made the way it is at home.</h1>
+    <p>Recipes from Punjab, Hyderabad, Chettinad and the streets of Mumbai, cooked with whole spices ground fresh each morning.</p>
+    <a class="btn" href="#menu">See the menu</a>
+  </div>
+  <div class="thali" aria-hidden="true">
+    <span style="background:#f2a900">Haldi</span><span style="background:#c8452c;color:#fff">Mirch</span><span style="background:#8bb04a">Pudina</span>
+    <span style="background:#e8c27a">Jeera</span><span style="background:#7a1f4b;color:#fff">Kesar</span><span style="background:#d9c9a3">Elaichi</span>
+  </div>
+</div>
+
+<section id="menu">
+  <h2>Our menu</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+  <div class="menu" id="menuList" aria-live="polite">Loading menu…</div>
+</section>
+
+<section id="reserve" class="reserve">
+  <h2>Reserve a table</h2>
+  <form id="resForm">
+    <label>Name<input name="name" required></label>
+    <label>Guests<input name="guests" type="number" min="1" max="20" value="2" required></label>
+    <label>Date and time<input name="when" type="datetime-local" required></label>
+    <div style="align-self:end"><button class="btn" type="submit">Book table</button></div>
+  </form>
+  <p id="msg" role="status"></p>
+</section>
+
+<footer>Spice Route, 12 Linking Road, Mumbai. Open daily 12:00 to 23:00.</footer>
+
+<script>
+let dishes = [], active = "All";
+const money = n => "₹" + n;
+async function init(){
+  try{
+    dishes = await (await fetch("/api/menu")).json();
+    const cats = ["All", ...new Set(dishes.map(d => d.category))];
+    document.getElementById("tabs").innerHTML = cats.map(c =>
+      `<button aria-pressed="${c===active}" data-c="${c}">${c}</button>`).join("");
+    render();
+  }catch{ document.getElementById("menuList").textContent = "Menu could not load. Refresh to try again."; }
+}
+function render(){
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === active));
+  document.getElementById("menuList").innerHTML = dishes
+    .filter(d => active === "All" || d.category === active)
+    .map(d => `<article class="dish"><div class="row"><h3><span class="dot ${d.veg?"veg":"nonveg"}" title="${d.veg?"Vegetarian":"Non-vegetarian"}"></span>${d.name}</h3><b>${money(d.price)}</b></div><p>${d.description}</p></article>`).join("");
+}
+document.getElementById("tabs").addEventListener("click", e => { if(e.target.dataset.c){ active = e.target.dataset.c; render(); }});
+document.getElementById("resForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = new FormData(e.target), msg = document.getElementById("msg");
+  const res = await fetch("/api/reserve", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({name:f.get("name"), guests:+f.get("guests"), when:f.get("when")})});
+  msg.textContent = (await res.json()).message;
+  if(res.ok) e.target.reset();
+});
+init();
+</script>
+</body>
+</html>
