@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ridgeline Riders | Motorcycle Rides and Community</title>
+<title>Rahil's Ridgeline Riders | Motorcycle Rides and Community</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@ nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6
 nav b{font:900 28px var(--display);color:var(--line)}
 nav a{color:var(--fog);text-decoration:none;margin-left:24px}
 .hero{position:relative;padding:12vh 6vw 8vh;min-height:78vh;overflow:hidden}
-.hero h1{font-size:clamp(56px,11vw,150px);max-width:11ch;position:relative;z-index:2}
+.hero h1{font-size:clamp(52px,10vw,140px);max-width:11ch;position:relative;z-index:2}
 .hero p{max-width:44ch;font-size:21px;position:relative;z-index:2;color:#cfd5d9}
 .road{position:absolute;right:-4vw;top:0;height:100%;width:62%;z-index:1;opacity:.9}
 .road .edge{stroke:var(--steel);stroke-width:70;fill:none;stroke-linecap:round}
@@ -31,7 +31,6 @@ h2{font-size:clamp(38px,6vw,64px);margin-bottom:6px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
 .filters button{padding:8px 20px;border:2px solid var(--steel);background:none;color:var(--fog);border-radius:3px;font:600 16px var(--body);cursor:pointer}
 .filters button[aria-pressed=true]{border-color:var(--line);color:var(--line)}
-.rides{display:grid;gap:0}
 .ride{display:grid;grid-template-columns:130px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--steel)}
 .ride .date{font:900 28px var(--display);color:var(--line)}
 .ride h3{font-size:28px;margin-bottom:4px}
@@ -40,10 +39,12 @@ h2{font-size:clamp(38px,6vw,64px);margin-bottom:6px}
 .lvl{display:inline-block;border:2px solid;padding:0 10px;border-radius:3px;font-weight:600;margin-bottom:4px}
 .Easy{color:#6fd18b}.Moderate{color:var(--line)}.Hard{color:#ff6b57}
 .garage{background:var(--steel)}
-.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.bike{background:var(--asphalt);padding:22px;border-left:6px solid var(--line)}
+.bikes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.bike{background:var(--asphalt);border-bottom:6px solid var(--line)}
+.bike svg,.bike img{display:block;width:100%;height:auto;aspect-ratio:400/220;object-fit:cover;background:#23272c}
+.bike .info{padding:16px 20px 20px}
 .bike h3{font-size:26px}
-.bike .cc{font:900 44px var(--display);color:var(--line)}
+.bike .cc{font:900 20px var(--display);color:var(--line)}
 .bike p{margin:4px 0 0;color:var(--mute);font-size:16px}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:960px;margin-top:20px}
 label{display:grid;gap:4px;font-size:16px}
@@ -54,33 +55,33 @@ footer{padding:28px 6vw;font-size:15px;color:var(--mute);border-top:1px solid va
 </style>
 </head>
 <body>
-<nav><b>Ridgeline Riders</b><div><a href="#rides">Rides</a><a href="#garage">Garage</a><a href="#join">Join</a></div></nav>
+<nav><b>Rahil's Ridgeline Riders</b><div><a href="#rides">Rides</a><a href="#garage">Garage</a><a href="#join">Join</a></div></nav>
 
 <div class="hero">
   <svg class="road" viewBox="0 0 500 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path class="edge" d="M420 -20 C 120 120, 460 260, 160 380 S 380 560, 220 720"/>
     <path class="mid" d="M420 -20 C 120 120, 460 260, 160 380 S 380 560, 220 720"/>
   </svg>
-  <h1>Ride further. Ride together.</h1>
-  <p>Weekend runs and long expeditions across the Western Ghats, the Konkan coast and the Himalayas. Bring your bike and your appetite for the next bend.</p>
+  <h1>Ride further with Rahil.</h1>
+  <p>Weekend runs and long expeditions across the Western Ghats, the Konkan coast and the Himalayas, led by Rahil. Bring your bike and your appetite for the next bend.</p>
   <a class="btn" href="#rides">See upcoming rides</a>
 </div>
 
 <section id="rides">
   <h2>Upcoming rides</h2>
-  <p class="sub">Every ride has a road captain and a sweep rider at the back.</p>
+  <p class="sub">Every ride has Rahil as road captain and a sweep rider at the back.</p>
   <div class="filters" id="filters" role="group" aria-label="Filter rides by level"></div>
-  <div class="rides" id="rideList" aria-live="polite">Loading rides…</div>
+  <div id="rideList" aria-live="polite">Loading rides…</div>
 </section>
 
 <section id="garage" class="garage">
-  <h2>The garage</h2>
-  <p class="sub">Bikes our members ride most.</p>
+  <h2>Rahil's garage</h2>
+  <p class="sub">Off-road, adventure, bobber, neo-retro, cafe racer and cruiser: the bikes our crew rides most.</p>
   <div class="bikes" id="bikeList"></div>
 </section>
 
 <section id="join">
-  <h2>Join the crew</h2>
+  <h2>Join Rahil's crew</h2>
   <p class="sub">Free to join. Any bike over 150cc is welcome.</p>
   <form id="joinForm">
     <label>Name<input name="name" required></label>
@@ -91,35 +92,69 @@ footer{padding:28px 6vw;font-size:15px;color:var(--mute);border-top:1px solid va
   <p id="msg" role="status"></p>
 </section>
 
-<footer>Ridgeline Riders, Mumbai. Always wear a helmet, gloves and a jacket.</footer>
+<footer>Built and run by Rahil, Mumbai. Always wear a helmet, gloves and a jacket.</footer>
 
 <script>
-let rides = [], level = "All";
+const Y="#f5c400",F="#e9ecee",S="#9aa3ab",D="#1b1e21",M="#4a525a";
+const P={
+  offroad:{rr:34,fr:38,tw:9,fork:108,sh:136,tank:14,te:205,bar:30,lift:14,light:0,knob:1},
+  adv:{rr:35,fr:37,tw:9,fork:96,sh:122,tank:32,te:195,bar:26,lift:6,light:1,knob:1,screen:1,bag:1},
+  bobber:{rr:31,fr:31,tw:13,fork:72,sh:80,tank:20,te:190,bar:14,lift:0,light:1,solo:1},
+  xsr:{rr:32,fr:32,tw:8,fork:82,sh:112,tank:28,te:202,bar:18,lift:0,light:2},
+  cafe:{rr:31,fr:31,tw:8,fork:80,sh:102,tank:26,te:195,bar:2,lift:0,light:1,cowl:1},
+  cruiser:{rr:34,fr:35,tw:11,fork:88,sh:92,tank:32,te:188,bar:26,lift:0,light:1}
+};
+const wheel=(cx,cy,r,tw,k)=>`<circle cx="${cx}" cy="${cy}" r="${r-tw/2}" fill="none" stroke="${F}" stroke-width="${tw}"/>`+
+ (k?`<circle cx="${cx}" cy="${cy}" r="${r-tw/2}" fill="none" stroke="${D}" stroke-width="${tw}" stroke-dasharray="3 5" opacity=".7"/>`:"")+
+ `<circle cx="${cx}" cy="${cy}" r="${r-tw-1}" fill="none" stroke="${Y}" stroke-width="2"/>`+
+ `<g stroke="${S}" stroke-width="1.5"><path d="M${cx-r+tw+1} ${cy}H${cx+r-tw-1}M${cx} ${cy-r+tw+1}V${cy+r-tw-1}"/>`+
+ `<path transform="rotate(45 ${cx} ${cy})" d="M${cx-r+tw+1} ${cy}H${cx+r-tw-1}M${cx} ${cy-r+tw+1}V${cy+r-tw-1}"/></g><circle cx="${cx}" cy="${cy}" r="5" fill="${S}"/>`;
+function bikeSVG(s){
+  const p=P[s]||P.adv, g=198, rx=92, fx=310, ry=g-p.rr, fy=g-p.fr, hy=fy-p.fork, hx=Math.round(fx-p.fork*.34), sy=g-p.sh, te=p.te, mx=(hx+te)/2;
+  return `<svg viewBox="0 0 400 220" role="img" aria-label="Illustration of a ${s} motorcycle">
+  <path d="M20 ${g}H380" stroke="${M}" stroke-width="2" stroke-dasharray="10 8"/>
+  ${wheel(rx,ry,p.rr,p.tw,p.knob)}${wheel(fx,fy,p.fr,p.tw,p.knob)}
+  <g stroke="${S}" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M${hx} ${hy+12}L190 ${g-50}L${rx} ${ry}M${hx} ${hy+10}L${te} ${sy+10}L${rx} ${ry}"/></g>
+  <rect x="172" y="${g-78}" width="66" height="46" rx="9" fill="${M}"/><rect x="190" y="${g-96}" width="30" height="22" rx="4" fill="${M}"/>
+  <path d="M205 ${g-40}Q150 ${g-34} ${rx+20} ${sy+30}" stroke="${F}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/>
+  <path d="M${hx} ${hy}L${fx} ${fy}" stroke="${F}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M${hx+2} ${hy+2}Q${mx} ${hy-p.tank} ${te} ${sy-2}L${te} ${sy+12}Q${mx} ${hy+24} ${hx+2} ${hy+20}Z" fill="${Y}"/>
+  <path d="M${rx+(p.solo?70:28)} ${sy+8}L${te-4} ${sy+4}" stroke="${F}" stroke-width="${p.solo?11:13}" stroke-linecap="round"/>
+  <path d="M${hx} ${hy}L${hx-12} ${hy-p.bar}L${hx-32} ${hy-p.bar+(p.bar<10?6:-2)}" stroke="${F}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  ${p.light?`<circle cx="${hx+16}" cy="${hy+16}" r="${p.light==2?13:10}" fill="${F}" stroke="${Y}" stroke-width="3"/>`:""}
+  ${p.cowl?`<path d="M${hx+14} ${hy+22}L${hx+2} ${hy-14}L${hx-10} ${hy+8}Z" fill="${Y}"/>`:""}
+  ${p.screen?`<path d="M${hx+10} ${hy+6}L${hx-4} ${hy-26}L${hx-14} ${hy+4}Z" fill="${S}" opacity=".8"/>`:""}
+  <path d="M${fx-p.fr*.8} ${fy-p.fr*.55-p.lift}A${p.fr+6} ${p.fr+6} 0 0 1 ${fx+p.fr*.8} ${fy-p.fr*.55-p.lift}" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>
+  <path d="M${rx-p.rr*.7} ${ry-p.rr*.5}Q${rx} ${ry-p.rr-8} ${rx+p.rr*.9} ${ry-p.rr*.4}" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>
+  ${p.bag?`<rect x="${rx-6}" y="${sy-8}" width="58" height="34" rx="6" fill="${M}" stroke="${Y}" stroke-width="2"/>`:""}
+  </svg>`;
+}
+
+let rides=[], level="All";
 async function init(){
   try{
-    rides = await (await fetch("/api/rides")).json();
-    const bikes = await (await fetch("/api/bikes")).json();
-    document.getElementById("filters").innerHTML = ["All","Easy","Moderate","Hard"].map(l =>
-      `<button aria-pressed="${l===level}" data-l="${l}">${l}</button>`).join("");
-    document.getElementById("bikeList").innerHTML = bikes.map(b =>
-      `<article class="bike"><div class="cc">${b.cc}cc</div><h3>${b.name}</h3><p>${b.type}. ${b.bestFor}</p></article>`).join("");
+    rides=await (await fetch("/api/rides")).json();
+    const bikes=await (await fetch("/api/bikes")).json();
+    document.getElementById("filters").innerHTML=["All","Easy","Moderate","Hard"].map(l=>`<button aria-pressed="${l===level}" data-l="${l}">${l}</button>`).join("");
+    document.getElementById("bikeList").innerHTML=bikes.map(b=>`<article class="bike">${b.photo?`<img src="${b.photo}" alt="${b.name}">`:bikeSVG(b.style)}
+      <div class="info"><span class="cc">${b.type}, ${b.cc}cc</span><h3>${b.name}</h3><p>${b.bestFor}</p></div></article>`).join("");
     renderRides();
-  }catch{ document.getElementById("rideList").textContent = "Rides could not load. Refresh to try again."; }
+  }catch{document.getElementById("rideList").textContent="Rides could not load. Refresh to try again.";}
 }
 function renderRides(){
-  document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === level));
-  document.getElementById("rideList").innerHTML = rides.filter(r => level === "All" || r.level === level).map(r =>
-    `<article class="ride"><div class="date">${r.date}</div><div><h3>${r.title}</h3><p>${r.description}</p></div>
-     <div class="meta"><span class="lvl ${r.level}">${r.level}</span><br>${r.km} km</div></article>`).join("");
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===level));
+  document.getElementById("rideList").innerHTML=rides.filter(r=>level==="All"||r.level===level).map(r=>
+   `<article class="ride"><div class="date">${r.date}</div><div><h3>${r.title}</h3><p>${r.description}</p></div>
+    <div class="meta"><span class="lvl ${r.level}">${r.level}</span><br>${r.km} km<br>Captain: ${r.captain}</div></article>`).join("");
 }
-document.getElementById("filters").addEventListener("click", e => { if(e.target.dataset.l){ level = e.target.dataset.l; renderRides(); }});
-document.getElementById("joinForm").addEventListener("submit", async e => {
+document.getElementById("filters").addEventListener("click",e=>{if(e.target.dataset.l){level=e.target.dataset.l;renderRides();}});
+document.getElementById("joinForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const f = new FormData(e.target), msg = document.getElementById("msg");
-  const res = await fetch("/api/join", {method:"POST", headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({name:f.get("name"), email:f.get("email"), bike:f.get("bike")})});
-  msg.textContent = (await res.json()).message;
-  if(res.ok) e.target.reset();
+  const f=new FormData(e.target), msg=document.getElementById("msg");
+  const res=await fetch("/api/join",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:f.get("name"),email:f.get("email"),bike:f.get("bike")})});
+  msg.textContent=(await res.json()).message;
+  if(res.ok)e.target.reset();
 });
 init();
 </script>
