@@ -6,20 +6,23 @@ app.UseStaticFiles();
 
 var rides = new List<Ride>
 {
-    new("Mumbai to Lonavala Sunrise Run", "Easy", "Sat 6 Dec", 130, "Expressway at dawn, chai at Khandala, back by noon."),
-    new("Konkan Coast to Goa", "Moderate", "Fri 19 Dec", 590, "Three days of coastal highway, ferries and beach stops."),
-    new("Pune to Mahabaleshwar Ghats", "Moderate", "Sun 4 Jan", 260, "Twisties through the Western Ghats and strawberry farms."),
-    new("Manali to Leh Expedition", "Hard", "Jun 2027", 480, "Rohtang, Baralacha La and Khardung La over eight days."),
-    new("Spiti Valley Circuit", "Hard", "Jul 2027", 750, "High passes, river crossings and the world's highest villages."),
-    new("Karjat Night Ride", "Easy", "Sat 13 Dec", 80, "Short evening ride with a bonfire dinner."),
+    new("Mumbai to Lonavala Sunrise Run", "Easy", "Sat 6 Dec", 130, "Expressway at dawn, chai at Khandala, back by noon.", "Rahil"),
+    new("Konkan Coast to Goa", "Moderate", "Fri 19 Dec", 590, "Three days of coastal highway, ferries and beach stops.", "Rahil"),
+    new("Pune to Mahabaleshwar Ghats", "Moderate", "Sun 4 Jan", 260, "Twisties through the Western Ghats and strawberry farms.", "Rahil"),
+    new("Manali to Leh Expedition", "Hard", "Jun 2027", 480, "Rohtang, Baralacha La and Khardung La over eight days.", "Rahil"),
+    new("Spiti Valley Circuit", "Hard", "Jul 2027", 750, "High passes, river crossings and the world's highest villages.", "Rahil"),
+    new("Karjat Night Ride", "Easy", "Sat 13 Dec", 80, "Short evening ride with a bonfire dinner.", "Rahil"),
 };
 
+// Style picks the illustration. To use a real photo, put it in wwwroot/images and set Photo, e.g. "/images/himalayan.jpg"
 var bikes = new List<Bike>
 {
-    new("Royal Enfield Himalayan 450", 452, "Adventure", "Long-distance touring and rough roads."),
-    new("KTM 390 Adventure", 373, "Adventure", "Light, quick and good off the tarmac."),
-    new("Triumph Speed 400", 398, "Roadster", "Everyday city riding and weekend runs."),
-    new("Royal Enfield Classic 350", 349, "Cruiser", "Relaxed highway cruising."),
+    new("KTM 350 EXC-F", 350, "Off-road", "offroad", "Trails, enduro and anywhere with no tarmac.", ""),
+    new("Royal Enfield Himalayan 450", 452, "Adventure", "adv", "Long-distance touring and rough roads.", ""),
+    new("Triumph Bonneville Bobber", 1200, "Bobber", "bobber", "Low, wide and loud weekend cruising.", ""),
+    new("Yamaha XSR155", 155, "Neo-retro", "xsr", "Retro looks with sharp city manners.", ""),
+    new("Royal Enfield Continental GT 650", 648, "Cafe racer", "cafe", "Twisty roads and short fast runs.", ""),
+    new("Royal Enfield Meteor 350", 349, "Cruiser", "cruiser", "Relaxed highway miles.", ""),
 };
 
 app.MapGet("/api/rides", () => rides);
@@ -30,11 +33,11 @@ app.MapPost("/api/join", (Member m, ILogger<Program> log) =>
     if (string.IsNullOrWhiteSpace(m.Name) || string.IsNullOrWhiteSpace(m.Email) || !m.Email.Contains('@'))
         return Results.BadRequest(new { message = "Enter your name and a valid email." });
     log.LogInformation("New rider: {Name}, {Email}, bike {Bike}", m.Name, m.Email, m.Bike);
-    return Results.Ok(new { message = $"Welcome to the crew, {m.Name}. We'll email you the next ride details." });
+    return Results.Ok(new { message = $"Welcome to the crew, {m.Name}. Rahil will email you the next ride details." });
 });
 
 app.Run();
 
-record Ride(string Title, string Level, string Date, int Km, string Description);
-record Bike(string Name, int Cc, string Type, string BestFor);
+record Ride(string Title, string Level, string Date, int Km, string Description, string Captain);
+record Bike(string Name, int Cc, string Type, string Style, string BestFor, string Photo);
 record Member(string Name, string Email, string Bike);
