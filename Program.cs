@@ -10,6 +10,8 @@ var rides = new List<Ride>
     new("Konkan Coast to Goa", "Moderate", "Fri 19 Dec", 590, "Three days of coastal highway, ferries and beach stops.", "Rahil"),
     new("Pune to Mahabaleshwar Ghats", "Moderate", "Sun 4 Jan", 260, "Twisties through the Western Ghats and strawberry farms.", "Rahil"),
     new("Manali to Leh Expedition", "Hard", "Jun 2027", 480, "Rohtang, Baralacha La and Khardung La over eight days.", "Rahil"),
+    new("Spiti Valley Circuit", "Hard", "Jul 2027", 750, "High passes, river crossings and the world's highest villages.", "Rahil"),
+    new("Karjat Night Ride", "Easy", "Sat 13 Dec", 80, "Short evening ride with a bonfire dinner.", "Rahil"),
 };
 
 // Style picks the illustration. To use a real photo, put it in wwwroot/images and set Photo, e.g. "/images/himalayan.jpg"
