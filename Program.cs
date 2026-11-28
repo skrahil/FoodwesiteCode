@@ -10,8 +10,6 @@ var rides = new List<Ride>
     new("Konkan Coast to Goa", "Moderate", "Fri 19 Dec", 590, "Three days of coastal highway, ferries and beach stops.", "Rahil"),
     new("Pune to Mahabaleshwar Ghats", "Moderate", "Sun 4 Jan", 260, "Twisties through the Western Ghats and strawberry farms.", "Rahil"),
     new("Manali to Leh Expedition", "Hard", "Jun 2027", 480, "Rohtang, Baralacha La and Khardung La over eight days.", "Rahil"),
-    new("KTM 350 EXC-F", 350, "Off-road", "offroad", "Trails, enduro and anywhere with no tarmac.", "/bike1.jpeg"),
-    new("Royal Enfield Himalayan 450", 452, "Adventure", "adv", "Long-distance touring and rough roads.", "/bike2.jpg"),
 };
 
 // Style picks the illustration. To use a real photo, put it in wwwroot/images and set Photo, e.g. "/images/himalayan.jpg"
@@ -21,8 +19,8 @@ var bikes = new List<Bike>
     new("Royal Enfield Himalayan 450", 452, "Adventure", "adv", "Long-distance touring and rough roads.", ""),
     new("Triumph Bonneville Bobber", 1200, "Bobber", "bobber", "Low, wide and loud weekend cruising.", ""),
     new("Yamaha XSR155", 155, "Neo-retro", "xsr", "Retro looks with sharp city manners.", ""),
-    new("Royal Enfield Continental GT 650", 648, "Cafe racer", "cafe", "Twisty roads and short fast runs.", ""),
-    new("Royal Enfield Meteor 350", 349, "Cruiser", "cruiser", "Relaxed highway miles.", ""),
+    new("KTM 350 EXC-F", 350, "Off-road", "offroad", "Trails, enduro and anywhere with no tarmac.", "/bike1.jpeg"),
+    new("Royal Enfield Himalayan 450", 452, "Adventure", "adv", "Long-distance touring and rough roads.", "/bike2.jpg"),
 };
 
 app.MapGet("/api/rides", () => rides);
