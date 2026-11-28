@@ -17,12 +17,12 @@ var rides = new List<Ride>
 // Style picks the illustration. To use a real photo, put it in wwwroot/images and set Photo, e.g. "/images/himalayan.jpg"
 var bikes = new List<Bike>
 {
-    new("KTM 350 EXC-F", 350, "Off-road", "offroad", "Trails, enduro and anywhere with no tarmac.", ""),
-    new("Royal Enfield Himalayan 450", 452, "Adventure", "adv", "Long-distance touring and rough roads.", ""),
-    new("Triumph Bonneville Bobber", 1200, "Bobber", "bobber", "Low, wide and loud weekend cruising.", ""),
-    new("Yamaha XSR155", 155, "Neo-retro", "xsr", "Retro looks with sharp city manners.", ""),
     new("KTM 350 EXC-F", 350, "Off-road", "offroad", "Trails, enduro and anywhere with no tarmac.", "/bike1.jpeg"),
     new("Royal Enfield Himalayan 450", 452, "Adventure", "adv", "Long-distance touring and rough roads.", "/bike2.jpg"),
+    new("Triumph Bonneville Bobber", 1200, "Bobber", "bobber", "Low, wide and loud weekend cruising.", ""),
+    new("Yamaha XSR155", 155, "Neo-retro", "xsr", "Retro looks with sharp city manners.", ""),
+    new("Royal Enfield Continental GT 650", 648, "Cafe racer", "cafe", "Twisty roads and short fast runs.", ""),
+    new("Royal Enfield Meteor 350", 349, "Cruiser", "cruiser", "Relaxed highway miles.", ""),
 };
 
 app.MapGet("/api/rides", () => rides);
